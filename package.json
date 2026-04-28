@@ -2,7 +2,7 @@
   "name": "depmedic-vscode",
   "displayName": "depmedic - GitHub Actions linter (ci-doctor)",
   "description": "Inline linting for .github/workflows/*.yml. 14 cost / security / hygiene rules from ci-doctor. Pro tier unlocks autofix and the Cursor Rules Pack.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "publisher": "depmedic",
   "engines": { "vscode": "^1.85.0" },
   "categories": ["Linters", "Other"],

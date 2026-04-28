@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0 - 2026-04-28
+
+- Bundled ci-doctor upgraded to 0.5.0 -> two new rules visible inline:
+  `docker-no-pin` (security) and `service-no-healthcheck` (cost).
+- No setting changes. No breaking changes.
+
 ## 0.1.0 - 2026-04-28
 
 Initial release.
