@@ -1,0 +1,80 @@
+{
+  "name": "depmedic-vscode",
+  "displayName": "depmedic - GitHub Actions linter (ci-doctor)",
+  "description": "Inline linting for .github/workflows/*.yml. 14 cost / security / hygiene rules from ci-doctor. Pro tier unlocks autofix and the Cursor Rules Pack.",
+  "version": "0.1.0",
+  "publisher": "depmedic",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Linters", "Other"],
+  "keywords": ["github actions", "ci", "linter", "yaml", "ci-doctor", "depmedic", "cursor", "security"],
+  "icon": "icon.png",
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onLanguage:yaml",
+    "onLanguage:github-actions-workflow",
+    "workspaceContains:**/.github/workflows/*.yml",
+    "workspaceContains:**/.github/workflows/*.yaml"
+  ],
+  "contributes": {
+    "languages": [
+      { "id": "yaml", "extensions": [".yml", ".yaml"] }
+    ],
+    "configuration": {
+      "title": "depmedic",
+      "properties": {
+        "depmedic.run": {
+          "type": "string",
+          "enum": ["onSave", "onChange", "manual"],
+          "default": "onSave",
+          "description": "When to run ci-doctor against the active workflow file."
+        },
+        "depmedic.disable": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [],
+          "description": "Rule IDs to disable (e.g. ['action-no-pin'])."
+        },
+        "depmedic.proLicenseKey": {
+          "type": "string",
+          "default": "",
+          "description": "Polar license key. Pro tier unlocks autofix code actions and quick-access to the bundled Cursor Rules Pack. Get one at https://polar.sh/depmedicdev (search depmedic Pro)."
+        }
+      }
+    },
+    "commands": [
+      { "command": "depmedic.scanWorkspace", "title": "depmedic: Scan all workflows in workspace", "category": "depmedic" },
+      { "command": "depmedic.scanFile", "title": "depmedic: Scan current workflow file", "category": "depmedic" },
+      { "command": "depmedic.fixAll", "title": "depmedic: Apply safe autofixes (Pro)", "category": "depmedic" },
+      { "command": "depmedic.openCursorRules", "title": "depmedic: Open Cursor Rules Pack (Pro)", "category": "depmedic" },
+      { "command": "depmedic.openLicenseSettings", "title": "depmedic: Set Pro license key", "category": "depmedic" }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "when": "resourceFilename =~ /\\.(ya?ml)$/ && resourcePath =~ /\\.github\\/workflows/",
+          "command": "depmedic.scanFile",
+          "group": "depmedic"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "package": "vsce package --no-dependencies"
+  },
+  "dependencies": {
+    "ci-doctor": "^0.4.2"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.23.0",
+    "@vscode/vsce": "^3.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/depmedicdev-byte/depmedic-vscode.git"
+  },
+  "bugs": { "url": "https://github.com/depmedicdev-byte/depmedic-vscode/issues" },
+  "homepage": "https://depmedicdev-byte.github.io/vscode.html",
+  "license": "MIT"
+}

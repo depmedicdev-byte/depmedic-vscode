@@ -1,0 +1,13 @@
+.vscode/**
+.vscode-test/**
+src/**
+tools/**
+**/tsconfig.json
+**/.eslintrc.json
+**/*.map
+**/*.ts
+node_modules/**
+!node_modules/ci-doctor/**
+.gitignore
+.npmignore
+test/**

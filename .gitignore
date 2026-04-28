@@ -1,0 +1,5 @@
+node_modules
+out
+*.vsix
+.npmrc-publish
+src/ci-doctor-bundled.js
